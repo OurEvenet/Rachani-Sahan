@@ -20,7 +20,7 @@ export const metadata = {
   twitter: { card: "summary_large_image", title: `You are invited · ${cfg.couple.short}`, description: desc, images: [og] }
 };
 
-export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#3e4c2c", colorScheme: "dark" };
+export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#12170e", colorScheme: "dark" };
 
 export default function RootLayout({ children }) {
   return (
@@ -30,10 +30,13 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Runic&display=swap"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <noscript><style>{".door-intro{display:none}"}</style></noscript>
+        {children}
+      </body>
     </html>
   );
 }

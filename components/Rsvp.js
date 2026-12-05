@@ -41,12 +41,13 @@ export default function Rsvp({ toast }) {
 
   if (sent) {
     return (
-      <div className="done" role="status">
-        <p className="h-script">Thank you{f.name ? `, ${f.name.split(/\s|&/)[0]}` : ""}</p>
+      <div className="sent" role="status">
+        <div className="seal" aria-hidden="true">{cfg.couple.first[0]}&amp;{cfg.couple.second[0]}</div>
+        <p className="h-title">Thank you{f.name ? `, ${f.name.split(/\s|&/)[0]}` : ""}</p>
         <p className="lead" style={{ margin: ".4rem auto 0" }}>
           {f.attending
             ? `${cfg.rsvp.thankYou} We have you down for ${f.guests} ${f.guests === 1 ? "guest" : "guests"}.`
-            : "We'll miss you, and we're grateful you let us know."}
+            : "We'll miss you, and we're grateful you sent word."}
         </p>
         <button type="button" className="btn btn-line" style={{ marginTop: "1.2rem" }} onClick={() => setSent(false)}>
           Change my reply
@@ -109,7 +110,7 @@ export default function Rsvp({ toast }) {
         <button type="submit" className="btn btn-solid w-full" disabled={busy}>
           {busy ? <><span className="spin" aria-hidden="true" />Sending…</> : prev ? "Update my reply" : "Send my reply"}
         </button>
-        {!live && <p className="center italic" style={{ color: "var(--muted)", fontSize: ".95rem", marginTop: ".8rem" }}>Preview mode: replies are kept on this device until the online table is connected.</p>}
+        {!live && <p className="center italic" style={{ color: "var(--brown-2)", fontSize: "1rem", marginTop: ".8rem" }}>Preview mode: replies are kept on this device until the online table is connected.</p>}
       </div>
     </form>
   );

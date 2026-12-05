@@ -78,7 +78,7 @@ export default function Admin() {
   if (!pass) {
     return (
       <main className="login">
-        <h1 className="h-script">Replies</h1>
+        <h1 className="h-title">Replies</h1>
         <p className="tag" style={{ marginTop: ".4rem" }}>{cfg.couple.short}</p>
         <form onSubmit={signIn}>
           <div>

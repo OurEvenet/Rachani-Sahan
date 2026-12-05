@@ -4,6 +4,7 @@ import cfg from "@/data/invitation.json";
 import { start, end, fmt, fmtTime, where, mapsURL, dirURL, gcal, ocal, ics, validPhone, fmtPhone } from "@/lib/event";
 import { download } from "@/lib/store";
 import { Divider, Corner } from "./Art";
+import { Door, Ring, MapArt, runes } from "./Middle";
 import Rsvp from "./Rsvp";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -17,8 +18,8 @@ const Tick = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" s
 const PhoneIc = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M5.5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5 5L15 13l5 2v3.5a2 2 0 0 1-2 2A15.5 15.5 0 0 1 3.5 6a2 2 0 0 1 2-2Z" /></svg>;
 const WaIc = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z" /></svg>;
 
-function Heading({ children }) {
-  return <><h2 className="h-script">{children}</h2><Divider /></>;
+function Heading({ children, sub }) {
+  return <><h2 className="h-title">{children}</h2>{sub && <p className="h-sub">{sub}</p>}<Divider /></>;
 }
 
 /* ---------- countdown ---------- */
@@ -39,8 +40,9 @@ function Countdown() {
     }
   }
   return (
-    <section className="sec" style={{ paddingTop: "2.6rem" }} aria-label="Countdown">
-      <p className="tag center" style={{ marginBottom: ".8rem" }}>{label}</p>
+    <section className="sec" aria-label="Countdown">
+      <Ring />
+      <p className="tag center" style={{ margin: "1.2rem 0 .8rem" }}>{label}</p>
       {!(ms != null && ms <= 0) && (
         <div className="band" style={{ gridTemplateColumns: "repeat(4,1fr)" }} role="timer">
           {["Days", "Hours", "Mins", "Secs"].map((l, i) => (
@@ -48,7 +50,7 @@ function Countdown() {
           ))}
         </div>
       )}
-      <p className="center italic" style={{ margin: "2rem auto 0", fontSize: "1.28rem", lineHeight: 1.6, maxWidth: "28ch" }}>{cfg.wording.blessing}</p>
+      <p className="center blessing" style={{ margin: "2rem auto 0", fontSize: "1.3rem", lineHeight: 1.55, maxWidth: "28ch", color: "var(--brown-2)" }}>{cfg.wording.blessing}</p>
     </section>
   );
 }
@@ -61,7 +63,7 @@ function SaveDate() {
   const title = cfg.event.title;
   return (
     <section className="sec" id="save">
-      <Heading>Save the Date</Heading>
+      <Heading sub="Mark it well, lest it be forgotten">Save the Date</Heading>
       <p className="lead">Add our day to your calendar, then choose the reminders you&apos;d like.</p>
       <div className="grid2">
         <a className="btn btn-solid" href={gcal(title, start, end)} target="_blank" rel="noopener">Google Calendar</a>
@@ -102,11 +104,12 @@ function Venue({ toast }) {
   }
   return (
     <section className="sec" id="venue">
-      <Heading>The Venue</Heading>
+      <Heading sub="Follow the road to the feast">The Venue</Heading>
       <div className="center">
-        <p className="spaced" style={{ fontSize: "1.15rem" }}>{cfg.venue.name}</p>
-        <p className="spaced" style={{ fontSize: ".74rem", marginTop: ".4rem", color: "var(--soft)" }}>{cfg.venue.address}</p>
+        <p className="spaced" style={{ fontSize: "1.3rem", color: "var(--forest)" }}>{cfg.venue.name}</p>
+        <p className="spaced" style={{ fontSize: ".85rem", marginTop: ".4rem", color: "var(--brown-2)" }}>{cfg.venue.address}</p>
       </div>
+      <div className="map-wrap"><MapArt /></div>
       <div className="band" style={{ gridTemplateColumns: "1fr 1fr", marginTop: "1.8rem" }}>
         <div><div className="tag" style={{ fontSize: ".6rem" }}>Wedding</div><div style={{ fontSize: "1.3rem", marginTop: ".2rem" }}>{cfg.event.timeWords}</div></div>
         <div><div className="tag" style={{ fontSize: ".6rem" }}>Date</div><div style={{ fontSize: "1.3rem", marginTop: ".2rem" }}>{fmt(start, { weekday: "long", day: "numeric", month: "long" })}</div></div>
@@ -124,7 +127,7 @@ function Venue({ toast }) {
 function Contacts() {
   return (
     <section className="sec" id="contact">
-      <Heading>Get in Touch</Heading>
+      <Heading sub="Send word, by raven or by phone">Get in Touch</Heading>
       <p className="lead">For questions about the day or finding the venue, call or message us.</p>
       <div>
         {cfg.contacts.map((c) => {
@@ -259,10 +262,13 @@ export default function Invitation() {
 
   return (
     <>
+      <Door />
+      <div className="scroll">
+      <span className="rod top" aria-hidden="true" />
       <Countdown />
 
       <section className="sec" id="rsvp">
-        <Heading>Kindly Reply</Heading>
+        <Heading sub="Will you join the fellowship?">Kindly Reply</Heading>
         <p className="lead">Please reply by {fmt(by, { day: "numeric", month: "long" })}. Your answer comes straight to us.</p>
         <Rsvp toast={toast} />
       </section>
@@ -271,9 +277,13 @@ export default function Invitation() {
       <Venue toast={toast} />
       <Contacts />
 
+      <span className="rod bottom" aria-hidden="true" />
+      </div>
+
       <footer className="foot">
         <Corner className="orn bl" /><Corner className="orn br" />
-        <p>With love,<br />{cfg.couple.short}</p>
+        <p className="foot-runes" aria-hidden="true">{runes(cfg.couple.short)}</p>
+        <p className="foot-love">With love,<br />{cfg.couple.short}</p>
       </footer>
 
       <Dock />

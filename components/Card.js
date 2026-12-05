@@ -1,6 +1,7 @@
 import cfg from "@/data/invitation.json";
 import { start, fmt, fmtTime } from "@/lib/event";
 import { Scene, Corner, SideScroll, Emblem } from "./Art";
+import { Fireflies } from "./Middle";
 
 // The invitation itself, laid out like the printed card.
 export default function Card() {
@@ -16,6 +17,8 @@ export default function Card() {
   return (
     <header className="card" id="top" role="img" aria-label={label}>
       <Scene className="scene" />
+      <div className="fog" aria-hidden="true"><span /><span /></div>
+      <Fireflies />
       <Corner className="orn c tl" /><Corner className="orn c tr" />
       <Corner className="orn c bl" /><Corner className="orn c br" />
       <SideScroll className="orn sd l1" /><SideScroll className="orn sd l2" />

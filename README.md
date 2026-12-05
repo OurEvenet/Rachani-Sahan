@@ -8,10 +8,19 @@ search and export every reply. Built with Next.js and hosted free on GitHub Page
 
 ## What guests see
 
-The card itself, then a countdown, **Kindly Reply** (name, attending or not, number of guests,
-whose guest they are, optional phone and note), **Save the Date** (Google, Outlook and Apple
-calendar plus reminders), **The Venue** (directions, map, copy address) and **Get in Touch**
-(call or WhatsApp). Soft background music, drifting leaves and a bottom bar for quick jumps.
+A Middle-earth themed invitation. Guests first tap a round green door, which swings open onto
+warm light (and starts the music). Behind it is the elven-green card with gold lettering, mist
+drifting through the valley and fireflies. The rest is written on a parchment scroll:
+
+- a countdown under a slowly turning gold ring with the couple's names in runes,
+- **Kindly Reply** (name, attending or not, number of guests, whose guest they are, optional
+  phone and note), sealed with a wax seal when sent,
+- **Save the Date** (Google, Outlook and Apple calendar plus reminders),
+- **The Venue**, with a hand-drawn map whose road draws itself to the feast, plus directions,
+- **Get in Touch** (call or WhatsApp).
+
+Fonts are Cinzel, Cinzel Decorative, EB Garamond and IM Fell English, chosen to stay easy to read.
+Everyone who has turned on "reduce motion" on their phone gets the same page without the animations.
 Guests can come back later on the same phone and change their reply; it updates their row
 rather than adding a second one.
 
