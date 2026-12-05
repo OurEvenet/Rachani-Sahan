@@ -1,10 +1,15 @@
 "use client";
 // Middle-earth flavoured pieces: the round door you open to enter, a gold ring
-// carrying the couple's names in runes, a hand-drawn map, and fireflies.
+// carrying the couple's names in runes, the map to the feast, and fireflies.
 import { useEffect, useRef, useState } from "react";
 import cfg from "@/data/invitation.json";
+import route from "./mapRoute.json";
+import { art } from "@/lib/art";
 
 /* ---------- The round door ---------- */
+// A painted round door in a hillside at dusk. Tapping it swings the view in
+// through the doorway, into warm lamplight, and on to the invitation.
+
 export function Door() {
   const [state, setState] = useState("closed"); // closed -> opening -> gone
   const btn = useRef(null);
@@ -19,50 +24,35 @@ export function Door() {
     const quick = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setState("opening");
     document.documentElement.classList.remove("lock");
-    setTimeout(() => setState("gone"), quick ? 300 : 2300);
+    setTimeout(() => setState("gone"), quick ? 300 : 2600);
   }
   if (state === "gone") return null;
 
   return (
     <div className={`door-intro ${state}`}>
-      <div className="door-sky" aria-hidden="true">
-        {Array.from({ length: 26 }, (_, i) => (
-          <i key={i} style={{ left: `${(i * 37) % 100}%`, top: `${(i * 23) % 55}%`, animationDelay: `${(i % 7) * 0.6}s` }} />
-        ))}
+      <div className="door-view" aria-hidden="true">
+        <img className="door-img" src={art("door.webp")} alt="" width="1080" height="1920" fetchPriority="high" decoding="async" />
+        <span className="door-glow" />
+        <span className="door-lamp l" /><span className="door-lamp r" />
+        <span className="door-flies">
+          {Array.from({ length: 22 }, (_, i) => (
+            <i key={i} style={{
+              left: `${(i * 41 + 7) % 94 + 3}%`, top: `${(i * 29 + 13) % 70 + 22}%`,
+              animationDuration: `${8 + (i % 5) * 1.6}s, ${2 + (i % 4) * 0.8}s`, animationDelay: `-${i * 0.7}s, -${i * 0.3}s`
+            }} />
+          ))}
+        </span>
       </div>
-      <p className="door-hello">Mae govannen</p>
-      <p className="door-sub">You are invited to the wedding of<br /><b>{cfg.couple.first} &amp; {cfg.couple.second}</b></p>
-
+      <span className="door-shade" aria-hidden="true" />
+      <div className="door-top">
+        <p className="door-hello">Mae govannen</p>
+        <p className="door-sub">You are invited to the wedding of<br /><b>{cfg.couple.first} &amp; {cfg.couple.second}</b></p>
+      </div>
       <button ref={btn} type="button" className="door-btn" onClick={open} aria-label="Open the door to the invitation">
-        <span className="door-light" aria-hidden="true" />
-        <svg className="door-frame" viewBox="0 0 300 300" aria-hidden="true">
-          <defs>
-            <radialGradient id="stone" cx=".5" cy=".45" r=".6"><stop offset=".7" stopColor="#7b6a4c" /><stop offset="1" stopColor="#4a3e2a" /></radialGradient>
-          </defs>
-          <circle cx="150" cy="150" r="146" fill="url(#stone)" />
-          {Array.from({ length: 18 }, (_, i) => {
-            const a = (i / 18) * Math.PI * 2;
-            return <line key={i} x1={150 + Math.cos(a) * 126} y1={150 + Math.sin(a) * 126} x2={150 + Math.cos(a) * 146} y2={150 + Math.sin(a) * 146} stroke="#3a3020" strokeWidth="2.5" />;
-          })}
-        </svg>
-        <svg className="door-leaf" viewBox="0 0 252 252" aria-hidden="true">
-          <defs>
-            <radialGradient id="paint" cx=".42" cy=".38" r=".75"><stop offset="0" stopColor="#4f8a3a" /><stop offset=".7" stopColor="#2f5e26" /><stop offset="1" stopColor="#1f4219" /></radialGradient>
-            <radialGradient id="brass" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#fff0b8" /><stop offset=".35" stopColor="#e2b850" /><stop offset="1" stopColor="#7a5414" /></radialGradient>
-            <clipPath id="round"><circle cx="126" cy="126" r="124" /></clipPath>
-          </defs>
-          <circle cx="126" cy="126" r="124" fill="url(#paint)" />
-          <g clipPath="url(#round)" stroke="#17330f" strokeWidth="2" opacity=".75">
-            {Array.from({ length: 9 }, (_, i) => <line key={i} x1={i * 28 + 14} y1="0" x2={i * 28 + 14} y2="252" />)}
-          </g>
-          <circle cx="126" cy="126" r="118" fill="none" stroke="#17330f" strokeWidth="3" opacity=".6" />
-          {[40, 212].map((y) => <rect key={y} x="10" y={y - 5} width="232" height="10" rx="2" fill="#1d3a15" opacity=".55" />)}
-          {Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2; return <circle key={i} cx={126 + Math.cos(a) * 108} cy={126 + Math.sin(a) * 108} r="3" fill="#c9a24a" />; })}
-          <circle cx="126" cy="126" r="15" fill="url(#brass)" stroke="#5c3f10" strokeWidth="1.5" />
-          <circle cx="121" cy="121" r="4" fill="#fff6d0" opacity=".7" />
-        </svg>
+        <span className="door-ring" aria-hidden="true" />
       </button>
       <p className="door-hint" aria-hidden="true">Tap the door to enter</p>
+      <span className="door-light" aria-hidden="true" />
     </div>
   );
 }
@@ -103,68 +93,52 @@ export function Ring() {
 }
 
 /* ---------- The map to the feast ---------- */
-function peaks() {
-  let d = "", h = "";
-  const P = [[34, 132, 30], [66, 112, 40], [104, 124, 34], [140, 104, 44], [182, 120, 36], [214, 136, 26]];
-  P.forEach(([x, top, w]) => {
-    const base = 160;
-    d += `M${x - w} ${base}L${x} ${top}L${x + w} ${base}`;
-    for (let i = 1; i < 5; i++) { const t = i / 5; h += `M${x + w * t * 0.9} ${top + (base - top) * t}l${-6} ${10}`; }
-  });
-  return { d, h };
-}
-function trees() {
-  let d = "";
-  const T = [[60, 270], [78, 262], [96, 276], [52, 296], [74, 300], [96, 304], [118, 288], [40, 318], [64, 326], [88, 330], [112, 318], [134, 306], [140, 330], [120, 344], [70, 350], [96, 356]];
-  T.forEach(([x, y]) => { d += `M${x} ${y}v10M${x - 6} ${y + 2}L${x} ${y - 12}L${x + 6} ${y + 2}Z`; });
-  return d;
-}
-const PK = peaks(), TR = trees();
-const ROAD = "M60 424C90 396 150 400 190 372C240 338 236 300 280 280C330 258 360 300 410 272C450 250 440 214 478 194";
+// A hand-inked map of the real road from Colombo to the hills, with the route
+// drawn in as it scrolls into view. Tap it to open the full-size map.
+export function MapView() {
+  const [big, setBig] = useState(false);
+  const pane = useRef(null);
+  const [vx, vy] = route.venue;
 
-export function MapArt() {
+  useEffect(() => {
+    if (!big) return;
+    const el = pane.current, img = el.querySelector("img");
+    const centre = () => { el.scrollLeft = (vx / route.w) * img.offsetWidth - el.clientWidth / 2; el.scrollTop = (vy / route.h) * img.offsetHeight - el.clientHeight / 2; };
+    img.complete ? centre() : img.addEventListener("load", centre, { once: true });
+    const esc = (e) => e.key === "Escape" && setBig(false);
+    document.documentElement.classList.add("lock");
+    addEventListener("keydown", esc);
+    return () => { removeEventListener("keydown", esc); document.documentElement.classList.remove("lock"); };
+  }, [big, vx, vy]);
+
   return (
-    <svg className="map" viewBox="0 0 600 460" role="img" aria-label={`Illustrated map: the road from ${cfg.venue.address.split(",").pop().trim()} to ${cfg.venue.name}`}>
-      <defs>
-        <mask id="drawRoad"><path className="road-draw" d={ROAD} fill="none" stroke="#fff" strokeWidth="8" /></mask>
-      </defs>
-      <rect x="8" y="8" width="584" height="444" fill="none" stroke="currentColor" strokeWidth="2" />
-      <rect x="16" y="16" width="568" height="428" fill="none" stroke="currentColor" strokeWidth=".8" />
-      {/* mountains, forest, river, hills */}
-      <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d={PK.d} /><path d={PK.h} strokeWidth=".9" /></g>
-      <path d={TR} fill="currentColor" fillOpacity=".18" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round" />
-      <g fill="none" stroke="currentColor" strokeWidth="1.3">
-        <path d="M300 16C290 80 342 118 322 180S262 262 300 330S372 400 400 444" />
-        <path d="M310 16C300 80 352 118 332 180S272 262 310 330S382 400 410 444" />
-      </g>
-      <g fill="none" stroke="currentColor" strokeWidth="1.4">
-        <path d="M430 210C450 170 500 160 530 190" /><path d="M470 214C490 186 530 184 556 208" /><path d="M300 300C320 280 350 280 366 300" />
-      </g>
-      {/* the road, drawn in as it comes into view */}
-      <path d={ROAD} fill="none" stroke="#8a2c1a" strokeWidth="2.6" strokeDasharray="7 7" strokeLinecap="round" mask="url(#drawRoad)" />
-      {/* the destination: a hill with a round door */}
-      <g className="map-home">
-        <path d="M452 196C460 166 506 162 516 196Z" fill="currentColor" fillOpacity=".12" stroke="currentColor" strokeWidth="1.6" />
-        <circle cx="484" cy="188" r="7" fill="#2f5e26" stroke="currentColor" strokeWidth="1.2" />
-        <circle cx="484" cy="188" r="1.4" fill="#d9b45a" />
-        <path className="map-star" d="M484 140l4 9 10 1-8 6 3 10-9-5-9 5 3-10-8-6 10-1Z" fill="#b8862a" stroke="#6b4a12" strokeWidth=".8" />
-      </g>
-      {/* compass */}
-      <g transform="translate(528 388)" fill="none" stroke="currentColor" strokeWidth="1.1">
-        <circle r="30" /><circle r="22" strokeWidth=".6" />
-        <path d="M0-40L6-6L40 0L6 6L0 40L-6 6L-40 0L-6-6Z" fill="currentColor" fillOpacity=".12" />
-        <path d="M0-40L6-6L0 0Z" fill="currentColor" />
-        <text y="-45" textAnchor="middle" fill="currentColor" stroke="none" className="map-n">N</text>
-      </g>
-      {/* labels */}
-      <g fill="currentColor" className="map-label">
-        <text x="128" y="64" textAnchor="middle" className="map-big">The Misty Hills</text>
-        <text x="92" y="438">{cfg.venue.address.split(",").pop().trim()}</text>
-        <text x="200" y="300" textAnchor="middle">{cfg.venue.address.split(",")[0].trim()}</text>
-        <text x="570" y="122" textAnchor="end" className="map-big">{cfg.venue.name}</text>
-        <text x="484" y="232" textAnchor="middle" className="map-small">here be the feast</text>
-      </g>
-    </svg>
+    <>
+      <button type="button" className="map" onClick={() => setBig(true)} aria-label="Open the full-size map of the road to the venue">
+        <img src={art("map.webp")} alt="" width="1800" height="1380" loading="lazy" decoding="async" />
+        <svg className="map-over" viewBox={`0 0 ${route.w} ${route.h}`} aria-hidden="true">
+          <path d={route.d} className="road-glow" />
+          <path d={route.d} className="road-draw" pathLength="1" />
+          <g transform={`translate(${vx} ${vy})`}>
+            <circle r="16" className="map-pulse" />
+            <circle r="16" className="map-pulse p2" />
+            <path className="map-pin" d="M0 0C-4-8-12-14-12-22a12 12 0 0124 0C12-14 4-8 0 0Z" />
+            <circle cy="-22" r="4.5" fill="#f6e7bf" />
+          </g>
+        </svg>
+        <span className="map-zoom" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5" /></svg>
+          Tap to explore
+        </span>
+      </button>
+      {big && (
+        <div className="map-full" role="dialog" aria-modal="true" aria-label="Full-size map">
+          <div className="map-pane" ref={pane}>
+            <img src={art("map-full.webp")} alt="Hand-drawn map of the road from Colombo through Horana and Gonapola to Sawingir Hills at Thalagala" width="2880" height="2208" />
+          </div>
+          <button type="button" className="map-close" onClick={() => setBig(false)} autoFocus>Close map</button>
+        </div>
+      )}
+    </>
   );
 }
 

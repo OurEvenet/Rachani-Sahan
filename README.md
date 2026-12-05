@@ -8,16 +8,25 @@ search and export every reply. Built with Next.js and hosted free on GitHub Page
 
 ## What guests see
 
-A Middle-earth themed invitation. Guests first tap a round green door, which swings open onto
-warm light (and starts the music). Behind it is the elven-green card with gold lettering, mist
-drifting through the valley and fireflies. The rest is written on a parchment scroll:
+A Middle-earth themed invitation. Guests first see a painted round green door in a hillside at
+dusk, with flickering lanterns and fireflies. Tapping it carries the view in through the doorway
+into warm light (and starts the music). Behind it is the card: gold lettering over a painted
+valley of waterfalls and an elven hall, graded olive green, with mist and fireflies. The rest is
+written on an aged parchment scroll and ends on a painted view of a hillside village at sunset:
 
 - a countdown under a slowly turning gold ring with the couple's names in runes,
 - **Kindly Reply** (name, attending or not, number of guests, whose guest they are, optional
   phone and note), sealed with a wax seal when sent,
 - **Save the Date** (Google, Outlook and Apple calendar plus reminders),
-- **The Venue**, with a hand-drawn map whose road draws itself to the feast, plus directions,
+- **The Venue**, with a detailed hand-inked map of the real road from Colombo through Horana and
+  Gonapola to the hills (towns, rivers, paddy fields, rubber estates, the expressway and railway,
+  thousands of trees). The route draws itself in red and a pin drops on the venue; tapping the map
+  opens it full size to pan and zoom. Positions are approximate. Then directions,
 - **Get in Touch** (call or WhatsApp).
+
+The paintings in `public/art` (door, valley, village, parchment) were generated as original
+artwork for this site. The map is drawn by code: `npm run art` redraws `public/art/map*.webp`
+and the route overlay from `scripts/art/map.mjs` (needs Playwright and Python with Pillow).
 
 Fonts are Cinzel, Cinzel Decorative, EB Garamond and IM Fell English, chosen to stay easy to read.
 Everyone who has turned on "reduce motion" on their phone gets the same page without the animations.

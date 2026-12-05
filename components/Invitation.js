@@ -4,7 +4,8 @@ import cfg from "@/data/invitation.json";
 import { start, end, fmt, fmtTime, where, mapsURL, dirURL, gcal, ocal, ics, validPhone, fmtPhone } from "@/lib/event";
 import { download } from "@/lib/store";
 import { Divider, Corner } from "./Art";
-import { Door, Ring, MapArt, runes } from "./Middle";
+import { Door, Ring, MapView, Fireflies, runes } from "./Middle";
+import { art } from "@/lib/art";
 import Rsvp from "./Rsvp";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -109,7 +110,7 @@ function Venue({ toast }) {
         <p className="spaced" style={{ fontSize: "1.3rem", color: "var(--forest)" }}>{cfg.venue.name}</p>
         <p className="spaced" style={{ fontSize: ".85rem", marginTop: ".4rem", color: "var(--brown-2)" }}>{cfg.venue.address}</p>
       </div>
-      <div className="map-wrap"><MapArt /></div>
+      <div className="map-wrap"><MapView /></div>
       <div className="band" style={{ gridTemplateColumns: "1fr 1fr", marginTop: "1.8rem" }}>
         <div><div className="tag" style={{ fontSize: ".6rem" }}>Wedding</div><div style={{ fontSize: "1.3rem", marginTop: ".2rem" }}>{cfg.event.timeWords}</div></div>
         <div><div className="tag" style={{ fontSize: ".6rem" }}>Date</div><div style={{ fontSize: "1.3rem", marginTop: ".2rem" }}>{fmt(start, { weekday: "long", day: "numeric", month: "long" })}</div></div>
@@ -284,6 +285,11 @@ export default function Invitation() {
         <Corner className="orn bl" /><Corner className="orn br" />
         <p className="foot-runes" aria-hidden="true">{runes(cfg.couple.short)}</p>
         <p className="foot-love">With love,<br />{cfg.couple.short}</p>
+        <div className="foot-land" aria-hidden="true">
+          <img src={art("shire.webp")} alt="" width="1600" height="900" loading="lazy" decoding="async" />
+          <span className="foot-sun" />
+          <Fireflies count={10} />
+        </div>
       </footer>
 
       <Dock />
