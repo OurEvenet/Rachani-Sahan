@@ -1,0 +1,65 @@
+{
+  "_note": "Every detail on the invitation lives here. Edit, commit to main, and the site rebuilds by itself. Values marked TODO still need confirming.",
+
+  "siteUrl": "https://ourevenet.github.io/Rachani-Sahan/",
+
+  "couple": {
+    "first": "Sahan",
+    "second": "Rachani",
+    "short": "Sahan & Rachani"
+  },
+
+  "wording": {
+    "together": "Together with",
+    "families": "their families",
+    "invite": "Invite you to celebrate",
+    "occasion": "their wedding",
+    "after": "reception to follow",
+    "blessing": "With the blessings of our families, we warmly invite you to share in the joy of our wedding day.",
+    "countdown": "Until the long-awaited day"
+  },
+
+  "event": {
+    "title": "Wedding of Sahan & Rachani",
+    "start": "2027-08-01T16:00:00+05:30",
+    "end": "2027-08-01T22:00:00+05:30",
+    "timeLabel": "At 4 PM",
+    "timeWords": "4.00 in the afternoon",
+    "_todo": "TODO: confirm the start and end time (4 PM to 10 PM assumed from the sample card)."
+  },
+
+  "venue": {
+    "name": "Sawingir Hills",
+    "address": "Thalagala, Gonapola",
+    "mapsQuery": "Sawingir Hills, Thalagala, Gonapola, Sri Lanka",
+    "_todo": "TODO: paste a Google Maps share link into mapsLink for an exact pin (optional).",
+    "mapsLink": ""
+  },
+
+  "rsvp": {
+    "by": "2027-07-01",
+    "_todo": "TODO: confirm the reply-by date.",
+    "maxGuests": 10,
+    "thankYou": "Your reply has reached us. We can't wait to celebrate with you."
+  },
+
+  "reminders": [
+    { "id": "month", "at": "2027-07-01T19:00:00+05:30", "label": "One month before", "text": "One month to go: Sahan & Rachani's wedding, Sun 1 Aug, 4 PM" },
+    { "id": "week",  "at": "2027-07-25T19:00:00+05:30", "label": "One week before",  "text": "One week to go: Sahan & Rachani's wedding, Sun 1 Aug, 4 PM" },
+    { "id": "eve",   "at": "2027-07-31T19:00:00+05:30", "label": "The evening before", "text": "Tomorrow: Sahan & Rachani's wedding at 4 PM, Sawingir Hills" },
+    { "id": "leave", "at": "2027-08-01T14:30:00+05:30", "label": "Time to leave",   "text": "Time to leave for Sahan & Rachani's wedding (4 PM)" }
+  ],
+
+  "contacts": [
+    { "side": "groom", "name": "Sahan",   "role": "Groom",  "phone": "" },
+    { "side": "bride", "name": "Rachani", "role": "Bride",  "phone": "" }
+  ],
+  "_contactsTodo": "TODO: phone numbers, digits only with country code, e.g. 94771234567. Until then the buttons show 'Number to be added'.",
+
+  "music": "background-music.mp3",
+
+  "admin": {
+    "demoPasscode": "mellon",
+    "_note": "Only used in demo mode. With the live database, the passcode is the one set in supabase/schema.sql."
+  }
+}
