@@ -31,8 +31,8 @@
   "venue": {
     "name": "Sawingir Hills",
     "address": "Thalagala, Gonapola",
-    "mapsQuery": "Sawingir Hills, Thalagala, Gonapola, Sri Lanka",
-    "_todo": "TODO: paste a Google Maps share link into mapsLink for an exact pin (optional).",
+    "mapsQuery": "Sawingir Hills",
+    "_note": "Google lists the venue under this exact name, so the View map and Directions buttons open its own listing. A Google Maps share link in mapsLink would take priority.",
     "mapsLink": ""
   },
 
