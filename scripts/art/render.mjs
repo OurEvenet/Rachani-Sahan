@@ -22,7 +22,7 @@ const runes = (s) => s.toUpperCase().replace(/[A-Z]/g, (c) => RUNE[c]).replace(/
 const pieces = {
   map: async () => ({
     w: M.W, h: M.H, scale: 2.4, quality: 90,
-    svg: `<defs>${M.MAP_DEFS}</defs><style>${M.MAP_STYLE}</style>${M.map()}${M.frame(runes("Sahan and Rachani the first of August two thousand twenty seven "))}`,
+    svg: `<defs>${M.MAP_DEFS}</defs><style>${M.MAP_STYLE}</style>${M.map()}${M.frame(runes("Rachani and Sahan the first of August two thousand twenty seven "))}`,
     out: "map-full",
     after: () => {
       writeFileSync(path.join(ROOT, "components/mapRoute.json"), JSON.stringify({ w: M.W, h: M.H, d: M.routePath(), venue: M.ROUTE.at(-1) }));

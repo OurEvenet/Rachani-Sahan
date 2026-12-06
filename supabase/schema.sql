@@ -1,5 +1,5 @@
 -- ============================================================================
---  Sahan & Rachani · online RSVP table
+--  Rachani & Sahan · online RSVP table
 --  Run once in Supabase: SQL Editor > New query > paste all of this > Run.
 --  Before running, change the admin passcode on the LAST line.
 -- ============================================================================

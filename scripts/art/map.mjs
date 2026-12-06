@@ -421,7 +421,7 @@ export function frame(runeBand) {
     <path d="M-30 0c-22 -6 -30 -20 -20 -32c4 12 12 12 20 8M256 0c22 -6 30 -20 20 -32c-4 12 -12 12 -20 8M-30 0c-22 6 -30 20 -20 32c4 -12 12 -12 20 -8M256 0c22 6 30 20 20 32c-4 -12 -12 -12 -20 -8" fill="none" stroke="${INK}" stroke-width=".9"/>
     <text x="113" y="-14" text-anchor="middle" class="m-title">The Road to</text>
     <text x="113" y="16" text-anchor="middle" class="m-title2">Sawingir Hills</text>
-    <text x="113" y="36" text-anchor="middle" class="m-sub">drawn for the wedding of Sahan &amp; Rachani</text>
+    <text x="113" y="36" text-anchor="middle" class="m-sub">drawn for the wedding of Rachani &amp; Sahan</text>
   </g>
 
   <g transform="translate(${W - 316} ${H - 74})">

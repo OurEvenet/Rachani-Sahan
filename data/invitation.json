@@ -4,9 +4,9 @@
   "siteUrl": "https://ourevenet.github.io/Rachani-Sahan/",
 
   "couple": {
-    "first": "Sahan",
-    "second": "Rachani",
-    "short": "Sahan & Rachani"
+    "first": "Rachani",
+    "second": "Sahan",
+    "short": "Rachani & Sahan"
   },
 
   "wording": {
@@ -20,7 +20,7 @@
   },
 
   "event": {
-    "title": "Wedding of Sahan & Rachani",
+    "title": "Wedding of Rachani & Sahan",
     "start": "2027-08-01T16:00:00+05:30",
     "end": "2027-08-01T22:00:00+05:30",
     "timeLabel": "At 4 PM",
@@ -44,15 +44,15 @@
   },
 
   "reminders": [
-    { "id": "month", "at": "2027-07-01T19:00:00+05:30", "label": "One month before", "text": "One month to go: Sahan & Rachani's wedding, Sun 1 Aug, 4 PM" },
-    { "id": "week",  "at": "2027-07-25T19:00:00+05:30", "label": "One week before",  "text": "One week to go: Sahan & Rachani's wedding, Sun 1 Aug, 4 PM" },
-    { "id": "eve",   "at": "2027-07-31T19:00:00+05:30", "label": "The evening before", "text": "Tomorrow: Sahan & Rachani's wedding at 4 PM, Sawingir Hills" },
-    { "id": "leave", "at": "2027-08-01T14:30:00+05:30", "label": "Time to leave",   "text": "Time to leave for Sahan & Rachani's wedding (4 PM)" }
+    { "id": "month", "at": "2027-07-01T19:00:00+05:30", "label": "One month before", "text": "One month to go: Rachani & Sahan's wedding, Sun 1 Aug, 4 PM" },
+    { "id": "week",  "at": "2027-07-25T19:00:00+05:30", "label": "One week before",  "text": "One week to go: Rachani & Sahan's wedding, Sun 1 Aug, 4 PM" },
+    { "id": "eve",   "at": "2027-07-31T19:00:00+05:30", "label": "The evening before", "text": "Tomorrow: Rachani & Sahan's wedding at 4 PM, Sawingir Hills" },
+    { "id": "leave", "at": "2027-08-01T14:30:00+05:30", "label": "Time to leave",   "text": "Time to leave for Rachani & Sahan's wedding (4 PM)" }
   ],
 
   "contacts": [
-    { "side": "groom", "name": "Sahan",   "role": "Groom",  "phone": "" },
-    { "side": "bride", "name": "Rachani", "role": "Bride",  "phone": "" }
+    { "side": "bride", "name": "Rachani", "role": "Bride",  "phone": "" },
+    { "side": "groom", "name": "Sahan",   "role": "Groom",  "phone": "" }
   ],
   "_contactsTodo": "TODO: phone numbers, digits only with country code, e.g. 94771234567. Until then the buttons show 'Number to be added'.",
 
