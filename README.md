@@ -1,4 +1,4 @@
-# Sahan & Rachani · Wedding invitation
+# Rachani & Sahan · Wedding invitation
 
 An online wedding invitation with RSVPs that land in a live table, plus a private admin page to see,
 search and export every reply. Built with Next.js and hosted free on GitHub Pages.
