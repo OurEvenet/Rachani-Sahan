@@ -63,7 +63,7 @@ button{font:inherit;color:inherit}
 .card .sd{width:4.2cqw;height:23cqw}
 .card .l1{left:3.6cqw;top:38%}.card .l2{left:3.6cqw;top:62%}
 .card .r1{right:3.6cqw;top:38%;transform:scaleX(-1)}.card .r2{right:3.6cqw;top:62%;transform:scaleX(-1)}
-.card .emblem{left:50%;top:3cqw;width:11.5cqw;height:14cqw;margin-left:-5.75cqw;color:var(--gold-hi);animation:emblem 5s ease-in-out infinite}
+.card .emblem{left:50%;top:2.2cqw;width:9.6cqw;height:17.6cqw;margin-left:-4.8cqw;color:var(--gold-hi);animation:emblem 5s ease-in-out infinite}
 @keyframes emblem{50%{filter:drop-shadow(0 0 6px rgba(251,231,166,.85)) drop-shadow(0 0 16px rgba(216,178,90,.5))}}
 
 /* mist rolling slowly across the valley */
