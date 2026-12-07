@@ -282,9 +282,12 @@ export default function Invitation() {
       </div>
 
       <footer className="foot">
-        <Corner className="orn bl" /><Corner className="orn br" />
-        <p className="foot-runes" aria-hidden="true">{runes(cfg.couple.short)}</p>
-        <p className="foot-love">With love,<br />{cfg.couple.short}</p>
+        <div className="foot-panel">
+          <Corner className="orn tl" /><Corner className="orn tr" />
+          <Corner className="orn bl" /><Corner className="orn br" />
+          <p className="foot-runes" aria-hidden="true">{runes(cfg.couple.short)}</p>
+          <p className="foot-love">With love,<br />{cfg.couple.short}</p>
+        </div>
         <div className="foot-land" aria-hidden="true">
           <img src={art("shire.webp")} alt="" width="1600" height="900" loading="lazy" decoding="async" />
           <span className="foot-sun" />
